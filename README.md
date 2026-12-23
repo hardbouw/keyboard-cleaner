@@ -61,5 +61,8 @@ Keyboard Cleaner is a free app by Hardus Bouwer. If it saved you from typing gib
 - **Need a custom app?** [E-mail me](mailto:apps@hbit.co.za?subject=I%20need%20a%20custom%20app).
 - **Changelog:** in the app’s About page (`about-page.json`).
 
+## Licence
+[MIT](LICENSE). Third-party software it uses or includes keeps its own licences, listed on the app's About page.
+
 ## Author
 Hardus Bouwer ([hardbouw](https://github.com/hardbouw)).
