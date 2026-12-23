@@ -1,0 +1,39 @@
+{
+  "_comment": "Keyboard Cleaner's part of the shared About page (AboutKit). After changing it, run: python3 -I ../AboutKit/tools/aboutkit.py sync .",
+  "name": "Keyboard Cleaner",
+  "glyph": "⌨",
+  "supportLine": "If Keyboard Cleaner saved you from typing gibberish, a small gift keeps these apps free.",
+  "business": false,
+  "priceLabel": "free",
+  "copyrightYear": "2026",
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "December 2026",
+      "credit": "Hardus Bouwer",
+      "items": [
+        "Locks the keyboard behind a black screen while you clean",
+        "Locks the trackpad and mouse too, if you want",
+        "Unlock by holding ⌘Q or both ⌘ keys for 2 seconds, or let the timer do it",
+        "Nothing you type is stored, and there is no network code"
+      ]
+    }
+  ],
+  "licences": {
+    "summary": "Keyboard Cleaner uses no open-source libraries",
+    "groups": [
+      {
+        "intro": "It's built only with Apple's own frameworks (SwiftUI and AppKit), so there are no other licences to list.",
+        "libraries": [],
+        "links": []
+      }
+    ]
+  },
+  "targets": [
+    {
+      "platform": "swift",
+      "dir": "Sources/KeyboardCleaner/About",
+      "bundle": "AboutBundle"
+    }
+  ]
+}

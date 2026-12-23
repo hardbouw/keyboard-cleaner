@@ -1,0 +1,9 @@
+{
+  "name": "Keyboard Cleaner",
+  "line": "Lock the keyboard to clean it",
+  "platforms": "Mac",
+  "about": "Locks the keyboard, and the trackpad and mouse if you like, behind a black screen while you clean your Mac. Unlock by holding ⌘Q for 2 seconds, or let the timer do it. Nothing you type is stored, and it has no network code.",
+  "paid": false,
+  "order": 130,
+  "url": "https://github.com/hardbouw/keyboard-cleaner"
+}
