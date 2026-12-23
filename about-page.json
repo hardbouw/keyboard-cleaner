@@ -14,18 +14,29 @@
       "items": [
         "Locks the keyboard behind a black screen while you clean",
         "Locks the trackpad and mouse too, if you want",
-        "Unlock by holding ⌘Q or both ⌘ keys for 2 seconds, or let the timer do it",
+        "Unlock by holding ⌘Q or both ⌘ keys for 2 seconds (Ctrl on Windows), or let the timer do it",
         "Nothing you type is stored, and there is no network code"
       ]
     }
   ],
   "licences": {
-    "summary": "Keyboard Cleaner uses no open-source libraries",
+    "summary": "Open-source libraries in this app",
     "groups": [
       {
-        "intro": "It's built only with Apple's own frameworks (SwiftUI and AppKit), so there are no other licences to list.",
-        "libraries": [],
-        "links": []
+        "intro": "The Mac version is built only with Apple's own frameworks. The Windows version includes this open-source software, under the MIT License:",
+        "libraries": [
+          {
+            "name": ".NET and WPF",
+            "by": "Microsoft and the .NET Foundation",
+            "version": "10"
+          }
+        ],
+        "links": [
+          {
+            "label": "Read the .NET licence",
+            "url": "https://github.com/dotnet/runtime/blob/main/LICENSE.TXT"
+          }
+        ]
       }
     ]
   },
@@ -34,6 +45,10 @@
       "platform": "swift",
       "dir": "Sources/KeyboardCleaner/About",
       "bundle": "AboutBundle"
+    },
+    {
+      "platform": "wpf",
+      "dir": "windows/App/AboutKit"
     }
   ]
 }

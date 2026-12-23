@@ -1,23 +1,29 @@
 # Keyboard Cleaner
 
-Lock your Mac's keyboard behind a black screen while you clean it.
+Lock the keyboard of your Mac or Windows PC behind a black screen while you clean it.
 
 ## Description
 Keyboard Cleaner blocks the keyboard, and the trackpad and mouse if you want, so wiping the keys doesn't type, click or open anything. Nothing you type is stored and there is no network code.
 
 ## Download
-[KeyboardCleaner-1.0-mac-arm64.zip](https://github.com/hardbouw/keyboard-cleaner/releases/download/v1.0/KeyboardCleaner-1.0-mac-arm64.zip) for macOS 14 or newer on Apple silicon, from the [latest release](https://github.com/hardbouw/keyboard-cleaner/releases/latest).
+| Platform | Download |
+|---|---|
+| macOS 14 or newer (Apple silicon) | [KeyboardCleaner-1.0-mac-arm64.zip](https://github.com/hardbouw/keyboard-cleaner/releases/download/v1.0/KeyboardCleaner-1.0-mac-arm64.zip) (0.6 MB) |
+| Windows 10 or 11 (x64) | [KeyboardCleaner-1.0-windows-x64.exe](https://github.com/hardbouw/keyboard-cleaner/releases/download/windows-v1.0/KeyboardCleaner-1.0-windows-x64.exe) (62 MB) |
 
-Unzip it and move the app to Applications. It is not notarised, so macOS blocks it the first time: open it once, then choose **Open Anyway** under **System Settings → Privacy & Security**. Then allow it under **Accessibility**, which macOS requires for blocking keys.
+All builds are on the [releases page](https://github.com/hardbouw/keyboard-cleaner/releases).
+
+- **Mac:** unzip it and move the app to Applications. It is not notarised, so macOS blocks it the first time: open it once, then choose **Open Anyway** under **System Settings → Privacy & Security**. Then allow it under **Accessibility**, which macOS requires for blocking keys.
+- **Windows:** one program file with nothing to install. It is not signed, so SmartScreen may warn the first time: choose **More info**, then **Run anyway**.
 
 ## Features
-- **Lock:** the whole keyboard, including shortcuts like ⌘Tab, behind a black screen. Trackpad and mouse too, if you turn that on.
-- **Unlock:** hold ⌘Q for 2 seconds, hold both ⌘ keys for 2 seconds, or wait for the timer (1 to 15 minutes). If the trackpad isn't locked, move the pointer and hold the on-screen button.
+- **Lock:** the whole keyboard, including shortcuts like ⌘Tab or Alt+Tab, behind a black screen. Trackpad and mouse too, if you turn that on.
+- **Unlock:** hold ⌘Q for 2 seconds (Ctrl+Q on Windows), hold both ⌘ keys (both Ctrl keys) for 2 seconds, or wait for the timer (1 to 15 minutes). If the trackpad isn't locked, move the pointer and hold the on-screen button.
 
-macOS does not let apps block the power / Touch ID button, the lock screen, or some security prompts.
+macOS does not let apps block the power / Touch ID button, the lock screen, or some security prompts. Windows does not let apps block Ctrl+Alt+Del, the power button, some Fn keys, or touchpad swipes with three or four fingers.
 
 ## Screenshots
-<img src="docs/screenshots/start.png" alt="The start window" width="380">
+<img src="docs/screenshots/start.png" alt="The start window on a Mac" width="380"> <img src="docs/screenshots/windows.png" alt="The start window on Windows" width="380">
 
 ## Project structure
 ```
@@ -27,8 +33,9 @@ keyboard-cleaner/
 ├── Sources/UnlockCore/            # the unlock logic
 ├── Tests/                         # its tests
 ├── AboutBundle/, about-page.json  # the About page's data, changelog and licences
-├── build.sh, release.sh           # build the app; test, build and zip it
-└── releases/mac/                  # the newest build
+├── build.sh, release.sh           # build the Mac app; test, build and zip it
+├── windows/                       # the Windows app (.NET 10, WPF), its tests and build.sh
+└── releases/                      # the newest builds
 ```
 
 ## Build & run locally
@@ -40,7 +47,9 @@ swift test      # tests the unlock logic
 ./release.sh    # tests, builds and zips the app into releases/mac/
 ```
 
-Debug builds accept `--self-test <result file>`: it locks for up to 20 seconds and checks that nothing gets through.
+For Windows, `windows/build.sh` tests and builds the app on a Mac or Linux PC with Docker, into `releases/windows/`.
+
+Debug builds of the Mac app accept `--self-test <result file>`: it locks for up to 20 seconds and checks that nothing gets through.
 
 ## About
 Keyboard Cleaner is a free app by Hardus Bouwer. If it saved you from typing gibberish, a small gift keeps these apps free.
